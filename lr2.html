@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма обратной связи</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #4a76a8;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            margin-bottom: 10px;
+        }
+        
+        .form-container, .result-container {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .checkbox-group input {
+            margin-right: 10px;
+        }
+        
+        .file-upload {
+            margin: 20px 0;
+        }
+        
+        .btn {
+            background: #4a76a8;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #3a6590;
+        }
+        
+        .result-container {
+            display: none;
+        }
+        
+        .result-header {
+            background: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin: -30px -30px 30px -30px;
+        }
+        
+        .result-details {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .result-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .result-label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        
+        .back-btn {
+            background: #6c757d;
+        }
+        
+        .back-btn:hover {
+            background: #5a6268;
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .image-preview {
+            max-width: 300px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 0;
+            }
+            
+            .form-container, .result-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Форма обратной связи</h1>
+            <p>Заполните форму, и мы свяжемся с вами в ближайшее время</p>
+        </header>
+        
+        <div class="form-container" id="formContainer">
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="name">Имя:</label>
+                    <input type="text" id="name" name="name" required>
+                    <div class="error" id="nameError">Пожалуйста, введите ваше имя</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                    <div class="error" id="emailError">Пожалуйста, введите корректный email</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="topic">Тема сообщения:</label>
+                    <select id="topic" name="topic" required>
+                        <option value="">-- Выберите тему --</option>
+                        <option value="Обратная связь">Обратная связь</option>
+                        <option value="Прикрывающаяся связь">Прикрывающаяся связь</option>
+                        <option value="Способность к проблеме">Способность к проблеме</option>
+                        <option value="Предложение">Предложение</option>
+                    </select>
+                    <div class="error" id="topicError">Пожалуйста, выберите тему сообщения</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Сообщение:</label>
+                    <textarea id="message" name="message" required></textarea>
+                    <div class="error" id="messageError">Пожалуйста, введите ваше сообщение</div>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agree" name="agree" required>
+                    <label for="agree">Я согласен на обработку данных</label>
+                </div>
+                <div class="error" id="agreeError">Необходимо ваше согласие на обработку данных</div>
+                
+                <div class="file-upload">
+                    <label for="file">Прикрепить файл:</label>
+                    <input type="file" id="file" name="file">
+                    <img id="imagePreview" class="image-preview" alt="Предпросмотр изображения">
+                </div>
+                
+                <button type="submit" class="btn">Отправить</button>
+            </form>
+        </div>
+        
+        <div class="result-container" id="resultContainer">
+            <div class="result-header">
+                <h2>Спасибо, <span id="resultName"></span>!</h2>
+                <p>Ваше сообщение успешно отправлено</p>
+            </div>
+            
+            <div class="result-details">
+                <h3>Детали отправленной формы:</h3>
+                
+                <div class="result-item">
+                    <div class="result-label">Email:</div>
+                    <div id="resultEmail"></div>
+                </div>
+                
+                <div class="result-item">
+                    <div class="result-label">Тема:</div>
+                    <div id="resultTopic"></div>
+                </div>
+                
+                <div class="result-item">
+                    <div class="result-label">Сообщение:</div>
+                    <div id="resultMessage"></div>
+                </div>
+                
+                <div class="result-item">
+                    <div class="result-label">Согласие на обработку данных:</div>
+                    <div id="resultAgree"></div>
+                </div>
+                
+                <div class="result-item">
+                    <div class="result-label">Время отправки:</div>
+                    <div id="resultTime"></div>
+                </div>
+                
+                <div class="result-item" id="resultFileContainer">
+                    <div class="result-label">Прикрепленный файл:</div>
+                    <div id="resultFile"></div>
+                    <img id="resultImage" class="image-preview" alt="Прикрепленное изображение">
+                </div>
+            </div>
+            
+            <button class="btn back-btn" id="backBtn">Вернуться к форме</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('feedbackForm');
+            const formContainer = document.getElementById('formContainer');
+            const resultContainer = document.getElementById('resultContainer');
+            const backBtn = document.getElementById('backBtn');
+            const fileInput = document.getElementById('file');
+            const imagePreview = document.getElementById('imagePreview');
+            const resultImage = document.getElementById('resultImage');
+            
+            // Предпросмотр изображения при выборе файла
+            fileInput.addEventListener('change', function() {
+                const file = this.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        imagePreview.src = e.target.result;
+                        imagePreview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    imagePreview.style.display = 'none';
+                }
+            });
+            
+            // Обработка отправки формы
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Сброс ошибок
+                resetErrors();
+                
+                // Валидация формы
+                if (validateForm()) {
+                    // Получение данных формы
+                    const formData = new FormData(form);
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const topic = document.getElementById('topic').value;
+                    const message = document.getElementById('message').value;
+                    const agree = document.getElementById('agree').checked ? 'Да' : 'Нет';
+                    const file = fileInput.files[0];
+                    
+                    // Получение текущего времени
+                    const now = new Date();
+                    const timeString = now.toLocaleString('ru-RU');
+                    
+                    // Заполнение результатов
+                    document.getElementById('resultName').textContent = name;
+                    document.getElementById('resultEmail').textContent = email;
+                    document.getElementById('resultTopic').textContent = topic;
+                    document.getElementById('resultMessage').textContent = message;
+                    document.getElementById('resultAgree').textContent = agree;
+                    document.getElementById('resultTime').textContent = timeString;
+                    
+                    // Обработка файла
+                    const resultFileContainer = document.getElementById('resultFileContainer');
+                    const resultFile = document.getElementById('resultFile');
+                    
+                    if (file) {
+                        resultFile.textContent = file.name;
+                        if (file.type.startsWith('image/')) {
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                resultImage.src = e.target.result;
+                                resultImage.style.display = 'block';
+                            };
+                            reader.readAsDataURL(file);
+                        } else {
+                            resultImage.style.display = 'none';
+                        }
+                        resultFileContainer.style.display = 'block';
+                    } else {
+                        resultFileContainer.style.display = 'none';
+                    }
+                    
+                    // Показ результатов и скрытие формы
+                    formContainer.style.display = 'none';
+                    resultContainer.style.display = 'block';
+                    
+                    // В реальном приложении здесь был бы код для отправки данных на сервер
+                    console.log('Данные формы:', {
+                        name, email, topic, message, agree, file: file ? file.name : 'нет'
+                    });
+                }
+            });
+            
+            // Возврат к форме
+            backBtn.addEventListener('click', function() {
+                resultContainer.style.display = 'none';
+                formContainer.style.display = 'block';
+                form.reset();
+                imagePreview.style.display = 'none';
+                resetErrors();
+            });
+            
+            // Функция валидации формы
+            function validateForm() {
+                let isValid = true;
+                
+                // Проверка имени
+                const name = document.getElementById('name').value;
+                if (!name) {
+                    showError('nameError');
+                    isValid = false;
+                }
+                
+                // Проверка email
+                const email = document.getElementById('email').value;
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!email || !emailRegex.test(email)) {
+                    showError('emailError');
+                    isValid = false;
+                }
+                
+                // Проверка темы
+                const topic = document.getElementById('topic').value;
+                if (!topic) {
+                    showError('topicError');
+                    isValid = false;
+                }
+                
+                // Проверка сообщения
+                const message = document.getElementById('message').value;
+                if (!message) {
+                    showError('messageError');
+                    isValid = false;
+                }
+                
+                // Проверка согласия
+                const agree = document.getElementById('agree').checked;
+                if (!agree) {
+                    showError('agreeError');
+                    isValid = false;
+                }
+                
+                return isValid;
+            }
+            
+            // Функция показа ошибки
+            function showError(errorId) {
+                document.getElementById(errorId).style.display = 'block';
+            }
+            
+            // Функция сброса ошибок
+            function resetErrors() {
+                const errors = document.querySelectorAll('.error');
+                errors.forEach(error => {
+                    error.style.display = 'none';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
